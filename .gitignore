@@ -1,0 +1,19 @@
+# macOS / exFAT SSD metadata files
+._*
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# Local / editor files
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+node_modules/
+
+# Old local-only backup file
+work-updates.json
+
+# Supabase CLI temp metadata
+supabase/.temp/

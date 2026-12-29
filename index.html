@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const saved = localStorage.getItem('worklog:color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>WorkLog — DomainExpanders Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SETUP GATE (only if config.js is empty) -->
+  <main id="setup-view" class="auth-split" hidden>
+    <section class="auth-visual">
+      <div class="auth-visual-inner">
+        <div class="brand-lockup brand-lockup-light">
+          <div class="brand-mark brand-mark-light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-wordmark">WorkLog</div>
+            <div class="brand-tagline">DomainExpanders Workspace</div>
+          </div>
+        </div>
+
+        <h1 class="hero-headline">Connect your database once.<br>Run daily standups effortlessly.</h1>
+        <p class="hero-copy">Keep developers, designers, QA, and project managers aligned with one crisp daily work log and instant agency reporting.</p>
+
+        <div class="hero-preview-card" aria-hidden="true">
+          <div class="preview-top">
+            <span class="preview-dot is-green"></span>
+            <span class="preview-label">Today's Agency Check-in</span>
+            <span class="preview-pill">Live</span>
+          </div>
+          <div class="preview-bars">
+            <div class="preview-row"><span>Frontend</span><div class="preview-track"><div class="preview-fill" style="width:92%"></div></div><strong>92%</strong></div>
+            <div class="preview-row"><span>Backend</span><div class="preview-track"><div class="preview-fill" style="width:84%"></div></div><strong>84%</strong></div>
+            <div class="preview-row"><span>UI / UX</span><div class="preview-track"><div class="preview-fill" style="width:100%"></div></div><strong>100%</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-panel-inner">
+        <h2 class="auth-heading">Connect Supabase</h2>
+        <p class="auth-subheading">Paste your project URL and publishable key to activate the workspace.</p>
+
+        <ol class="setup-steps">
+          <li>Open your Supabase Dashboard → <strong>SQL Editor</strong> and run <code>supabase/schema.sql</code>.</li>
+          <li>Go to <strong>Settings → API Keys</strong> and copy the <strong>Project URL</strong> &amp; <strong>Publishable key</strong>.</li>
+        </ol>
+
+        <form id="setup-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="setup-url">Supabase Project URL <span class="req" aria-hidden="true">*</span></label>
+            <input type="url" id="setup-url" name="supabaseUrl" required placeholder="https://xxxxxxxxxxxx.supabase.co" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="setup-key">Publishable Key (or anon key) <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="setup-key" name="supabaseKey" required placeholder="sb_publishable_..." autocomplete="off" spellcheck="false">
+          </div>
+          <p class="form-alert" id="setup-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-lg btn-full">Connect Workspace</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- LOGIN VIEW (Admin-provisioned accounts only) -->
+  <main id="auth-view" class="auth-split" hidden>
+    <section class="auth-visual">
+      <div class="auth-visual-inner">
+        <div class="brand-lockup brand-lockup-light">
+          <div class="brand-mark brand-mark-light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-wordmark">WorkLog</div>
+            <div class="brand-tagline">DomainExpanders Workspace</div>
+          </div>
+        </div>
+
+        <div class="hero-copy-block">
+          <span class="hero-eyebrow">Daily Standups · Zero Clutter</span>
+          <h1 class="hero-headline">Daily clarity for your entire IT team.</h1>
+          <p class="hero-copy">Every developer, designer, QA engineer, and PM logs what they shipped, hours spent, and blockers — Admin reviews and exports client-ready reports in one click.</p>
+        </div>
+
+        <div class="hero-preview-card" aria-hidden="true">
+          <div class="preview-top">
+            <span class="preview-dot is-green"></span>
+            <span class="preview-label">Daily Agency Pulse</span>
+            <span class="preview-pill">Real-time</span>
+          </div>
+          <div class="preview-kpis">
+            <div><span class="preview-kpi-val">11 / 12</span><span class="preview-kpi-lbl">Checked in</span></div>
+            <div><span class="preview-kpi-val">86.5h</span><span class="preview-kpi-lbl">Logged today</span></div>
+            <div><span class="preview-kpi-val">0</span><span class="preview-kpi-lbl">Escalations</span></div>
+          </div>
+          <div class="preview-feed">
+            <div class="preview-feed-row">
+              <span class="preview-avatar">AK</span>
+              <span class="preview-task">Checkout API &amp; Stripe webhooks shipped</span>
+              <span class="preview-chip is-done">Done</span>
+            </div>
+            <div class="preview-feed-row">
+              <span class="preview-avatar is-alt">PS</span>
+              <span class="preview-task">Mobile dashboard Figma handoff ready</span>
+              <span class="preview-chip is-review">Reviewed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <button type="button" class="icon-btn auth-theme-btn js-theme-toggle" aria-label="Switch color theme" title="Switch color theme">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+      </button>
+
+      <div class="auth-panel-inner">
+        <div class="mobile-auth-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <span class="brand-wordmark">WorkLog</span>
+        </div>
+
+        <h2 class="auth-heading" id="auth-heading">Sign in to WorkLog</h2>
+        <p class="auth-subheading" id="auth-subheading">Enter your work email and password, or request access as a new member.</p>
+
+        <div class="auth-segmented" role="tablist" aria-label="Login or request access">
+          <button type="button" role="tab" id="auth-tab-login" class="auth-seg-btn is-active" aria-selected="true" aria-controls="login-form">Sign In</button>
+          <button type="button" role="tab" id="auth-tab-request" class="auth-seg-btn" aria-selected="false" aria-controls="request-form">New Member</button>
+        </div>
+
+        <form id="login-form" class="form-stack" role="tabpanel" aria-labelledby="auth-tab-login" novalidate>
+          <div class="field">
+            <label for="login-email">Work Email</label>
+            <input type="email" id="login-email" name="email" required autocomplete="username" placeholder="name@agency.com">
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="login-password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+              <button type="button" class="pw-toggle" data-toggle-password="login-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <p class="form-alert" id="login-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-lg btn-full" id="login-submit-btn">Sign In</button>
+        </form>
+
+        <form id="request-form" class="form-stack" role="tabpanel" aria-labelledby="auth-tab-request" hidden novalidate>
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="req-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="req-name" name="fullName" required maxlength="120" autocomplete="name" placeholder="e.g. Rohan Verma">
+            </div>
+            <div class="field">
+              <label for="req-dept">Role / Team</label>
+              <input type="text" id="req-dept" name="department" maxlength="80" placeholder="e.g. Frontend, QA">
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="req-phone">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="req-phone" name="phone" required maxlength="20" autocomplete="tel" placeholder="+91 98765 43210">
+            </div>
+            <div class="field">
+              <label for="req-dob">Date of Birth <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="req-dob" name="dob" required autocomplete="bday">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="req-email">Gmail / Work Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="req-email" name="email" required autocomplete="email" placeholder="you@gmail.com">
+          </div>
+
+          <div class="field">
+            <label for="req-password">Choose Password <span class="req" aria-hidden="true">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="req-password" name="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+              <button type="button" class="pw-toggle" data-toggle-password="req-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <p class="form-alert" id="request-message" role="status" hidden></p>
+          <button type="submit" class="btn btn-primary btn-lg btn-full" id="request-submit-btn">Send Request for Admin Approval</button>
+        </form>
+
+        <div class="auth-trust-note">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Admin approves every new member before login is activated.</span>
+        </div>
+
+        <div class="auth-footer-links">
+          <button type="button" class="btn btn-ghost btn-sm" id="change-supabase-btn">Workspace settings</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED SAAS SHELL -->
+  <div id="app-view" class="workspace-shell" hidden>
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-wordmark">WorkLog</span>
+            <span class="brand-tagline">DomainExpanders Workspace</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="icon-btn icon-btn-sm mobile-only" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" id="sidebar-add-btn" class="btn btn-primary btn-full sidebar-cta">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        <span>Log Work Update</span>
+      </button>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Views">
+        <span class="nav-group-label" id="nav-group-admin-label" hidden>Admin Console</span>
+
+        <button type="button" class="nav-item view-tab" data-view="overview" id="nav-overview" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button type="button" class="nav-item view-tab" data-view="team" id="nav-team" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"></path>
+          </svg>
+          <span>Team Updates</span>
+          <span class="nav-badge" id="nav-pending-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="nav-item view-tab" data-view="reports" id="nav-reports" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6M8 13h8M8 17h5"></path>
+          </svg>
+          <span>Reports</span>
+        </button>
+
+        <button type="button" class="nav-item view-tab" data-view="members" id="nav-members" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Team Members</span>
+          <span class="nav-badge is-subtle" id="nav-members-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="nav-item nav-item-action" id="sidebar-add-member-btn" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+          <span>+ Add Member</span>
+        </button>
+
+        <span class="nav-group-label">Personal</span>
+
+        <button type="button" class="nav-item view-tab" data-view="mine" id="nav-mine">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>My Updates</span>
+        </button>
+
+        <button type="button" class="nav-item" id="sidebar-report-btn">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Quick Export</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button type="button" id="sync-status-btn" class="sync-pill is-linked" title="Click to refresh data">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-status-text">Live Sync</span>
+        </button>
+
+        <button type="button" id="account-btn" class="user-card" aria-label="Account and settings">
+          <span class="user-card-avatar" id="account-initials">?</span>
+          <span class="user-card-text">
+            <strong id="sidebar-user-name">User</strong>
+            <span id="header-user-subtitle">Member</span>
+          </span>
+          <span id="role-badge" class="role-chip">Member</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18"></path>
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Daily work updates &amp; team pulse</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn js-theme-toggle" aria-label="Switch color theme" title="Switch color theme">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </button>
+
+          <button type="button" id="open-report-btn" class="btn btn-secondary btn-sm desktop-only">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <path d="M14 2v6h6"></path>
+            </svg>
+            <span>Report</span>
+          </button>
+
+          <button type="button" id="add-entry-btn" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>Add Update</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ADMIN OVERVIEW VIEW -->
+        <section id="overview-view" class="view-pane" hidden>
+          <div id="ov-approval-banner" class="approval-banner" hidden>
+            <div>
+              <strong class="approval-banner-title" id="ov-approval-title">New member approval pending</strong>
+              <p class="approval-banner-desc">Review their details (mobile, email, DOB) and approve or reject access.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="ov-review-approvals-btn">Review Requests →</button>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Checked In Today</span>
+                <span class="kpi-icon is-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8l2 2 4-4"/></svg>
+                </span>
+              </div>
+              <strong class="kpi-value" id="ov-checkin-val">0 / 0</strong>
+              <div class="progress-bar"><div class="progress-fill" id="ov-checkin-bar" style="width:0%"></div></div>
+              <span class="kpi-meta" id="ov-checkin-meta">0 pending today</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Team Hours Today</span>
+                <span class="kpi-icon is-emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+              </div>
+              <strong class="kpi-value" id="ov-hours-val">0h</strong>
+              <span class="kpi-meta" id="ov-hours-meta">0h logged last 7 days</span>
+            </article>
+
+            <article class="kpi-card kpi-clickable" id="ov-pending-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Pending Review</span>
+                <span class="kpi-icon is-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+              </div>
+              <strong class="kpi-value" id="ov-review-val">0</strong>
+              <span class="kpi-meta">Click to review updates →</span>
+            </article>
+
+            <article class="kpi-card kpi-clickable" id="ov-blocked-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Active Blockers</span>
+                <span class="kpi-icon is-rose" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+              </div>
+              <strong class="kpi-value" id="ov-blocked-val">0</strong>
+              <span class="kpi-meta" id="ov-blocked-meta">Everything moving smoothly</span>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Today's Check-in Board</h2>
+                  <p class="card-desc" id="ov-board-date">Daily standup submission status</p>
+                </div>
+                <div class="card-head-actions">
+                  <button type="button" class="btn btn-primary btn-xs" id="ov-add-member-btn">+ Add Member</button>
+                  <button type="button" class="btn btn-secondary btn-xs" id="ov-copy-report-btn">Copy Summary</button>
+                </div>
+              </div>
+              <div id="ov-checkin-table" class="checkin-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Latest Team Updates</h2>
+                  <p class="card-desc">Click Review to approve or leave feedback</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-xs" id="ov-see-all-btn">View all →</button>
+              </div>
+              <div id="ov-recent-feed" class="compact-feed"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- UPDATES VIEW (Team Updates & My Updates) -->
+        <section id="updates-view" class="view-pane" hidden>
+          <!-- Member quick prompt banner -->
+          <div id="member-prompt" class="prompt-banner" hidden>
+            <div>
+              <strong class="prompt-title" id="member-prompt-title">Ready to log today's work?</strong>
+              <p class="prompt-desc" id="member-prompt-desc">Share what you completed, hours spent, blockers, and tomorrow's plan.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="member-prompt-btn">+ Log Today's Work</button>
+          </div>
+
+          <!-- Stats strip for My Updates / Team Updates -->
+          <section id="stats-section" class="kpi-grid kpi-grid-compact" aria-label="Summary metrics">
+            <article class="kpi-card">
+              <span class="kpi-label" id="stat-1-label">Today's Updates</span>
+              <strong class="kpi-value" id="stat-today-count">0</strong>
+              <span class="kpi-meta" id="stat-today-date"></span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" id="stat-2-label">Completed</span>
+              <strong class="kpi-value is-emerald-text" id="stat-done-count">0</strong>
+              <span class="kpi-meta" id="stat-done-rate">0% of shown</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" id="stat-3-label">Active / Blocked</span>
+              <strong class="kpi-value is-amber-text" id="stat-active-count">0</strong>
+              <span class="kpi-meta" id="stat-blocked-meta">0 blocked</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label" id="stat-4-label">Hours Logged</span>
+              <strong class="kpi-value is-indigo-text" id="stat-hours-today">0h</strong>
+              <span class="kpi-meta" id="stat-hours-meta">0h this week</span>
+            </article>
+          </section>
+
+          <!-- Filter Bar -->
+          <section class="toolbar" aria-label="Filter updates">
+            <search>
+              <form id="filter-form" class="filter-bar">
+                <div class="search-field">
+                  <label for="search-input" class="visually-hidden">Search updates</label>
+                  <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
+                  </svg>
+                  <input type="search" id="search-input" name="q" placeholder="Search tasks, clients, team members…  (/)" autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+
+                <div class="filter-controls">
+                  <label for="member-filter" class="visually-hidden">Team member</label>
+                  <select id="member-filter" name="member" hidden>
+                    <option value="all">All Members</option>
+                  </select>
+
+                  <label for="range-filter" class="visually-hidden">Date range</label>
+                  <select id="range-filter" name="range">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="yesterday">Yesterday</option>
+                    <option value="week">Last 7 Days</option>
+                    <option value="month">This Month</option>
+                    <option value="custom">Specific Date</option>
+                  </select>
+
+                  <label for="date-filter" class="visually-hidden">Specific date</label>
+                  <input type="date" id="date-filter" name="date" hidden>
+
+                  <label for="status-filter" class="visually-hidden">Status</label>
+                  <select id="status-filter" name="status">
+                    <option value="all">All Status</option>
+                    <option value="done">Done</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="blocked">Blocked</option>
+                  </select>
+
+                  <label for="review-filter" class="visually-hidden">Review status</label>
+                  <select id="review-filter" name="review">
+                    <option value="all">All Reviews</option>
+                    <option value="pending">Pending Review</option>
+                    <option value="reviewed">Reviewed</option>
+                    <option value="needs_attention">Needs Attention</option>
+                  </select>
+
+                  <label for="category-filter" class="visually-hidden">Project</label>
+                  <select id="category-filter" name="category">
+                    <option value="all">All Projects</option>
+                  </select>
+
+                  <div class="layout-toggle" role="group" aria-label="View layout">
+                    <button type="button" class="layout-btn is-active" id="layout-cards-btn" title="Card view" aria-label="Card view">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    </button>
+                    <button type="button" class="layout-btn" id="layout-table-btn" title="Table view" aria-label="Table view">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                    </button>
+                  </div>
+
+                  <button type="button" id="clear-filters-btn" class="btn btn-ghost btn-xs" hidden>Clear</button>
+                </div>
+              </form>
+            </search>
+          </section>
+
+          <section id="updates-container" class="updates-section" aria-label="Work updates timeline" aria-live="polite"></section>
+        </section>
+
+        <!-- ADMIN REPORTS VIEW -->
+        <section id="reports-view" class="view-pane" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Member-wise &amp; Team Summary Report</h2>
+                <p class="card-desc">Daily, weekly, or monthly reports formatted for WhatsApp, Slack, Email, or Excel (CSV).</p>
+              </div>
+              <div class="card-head-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="inline-export-csv-btn">Export CSV</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="inline-download-report-btn">Download .txt</button>
+                <button type="button" class="btn btn-primary btn-sm" id="inline-copy-report-btn">Copy Report</button>
+              </div>
+            </div>
+
+            <div class="report-controls-grid">
+              <div class="field">
+                <label for="inline-report-scope">Period</label>
+                <select id="inline-report-scope">
+                  <option value="day">Daily (Single Date)</option>
+                  <option value="week">Weekly (Last 7 Days)</option>
+                  <option value="month">This Month</option>
+                </select>
+              </div>
+              <div class="field" id="inline-report-date-wrap">
+                <label for="inline-report-date">Date</label>
+                <input type="date" id="inline-report-date">
+              </div>
+              <div class="field">
+                <label for="inline-report-member">Target</label>
+                <select id="inline-report-member">
+                  <option value="all">Whole Team (Member-wise)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inline-report-format">Format</label>
+                <select id="inline-report-format">
+                  <option value="whatsapp">WhatsApp / Plain</option>
+                  <option value="slack">Slack / Markdown</option>
+                  <option value="email">Email</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="member-summary-grid" class="member-summary-grid"></div>
+
+            <div class="field">
+              <label for="inline-report-preview">Formatted Report Preview</label>
+              <textarea id="inline-report-preview" class="report-textarea" rows="14" readonly spellcheck="false"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN TEAM MEMBERS VIEW -->
+        <section id="members-view" class="view-pane" hidden>
+          <div id="pending-approvals-card" class="card card-approval" hidden>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Pending Member Approvals</h2>
+                <p class="card-desc">Verify details below. Approving activates their exact email &amp; password immediately.</p>
+              </div>
+              <span class="badge badge-review-needs_attention tabular" id="pending-approvals-count">0 pending</span>
+            </div>
+            <div id="pending-approvals-list" class="approvals-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Team Directory &amp; Access</h2>
+                <p class="card-desc">Approve join requests, create IDs directly, reset passwords, assign roles, or disable accounts.</p>
+              </div>
+              <div class="card-head-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-invite-url-btn">Copy App Link</button>
+                <button type="button" class="btn btn-primary btn-sm" id="open-create-member-btn">+ Create Member ID</button>
+              </div>
+            </div>
+            <div id="members-list" class="table-wrap"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Work Update Dialog -->
+  <dialog id="entry-dialog" class="modal" aria-labelledby="entry-dialog-title">
+    <form id="entry-form" novalidate>
+      <div class="modal-header">
+        <div>
+          <h1 id="entry-dialog-title" class="modal-title">Log Work Update</h1>
+          <p class="modal-subtitle">Clear daily updates help your team and leads stay unblocked.</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog="entry-dialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="entry-id" name="id">
+
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="entry-date">Work Date <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="entry-date" name="date" required>
+            <span class="field-error" id="entry-date-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="entry-hours">Hours Spent</label>
+            <input type="number" id="entry-hours" name="hours" min="0" max="24" step="0.25" inputmode="decimal" placeholder="e.g. 6.5">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="entry-title">Task / Deliverable Title <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="entry-title" name="title" required maxlength="160" placeholder="e.g. Built login API integration &amp; fixed dashboard bug" autofocus>
+          <span class="field-error" id="entry-title-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="entry-category">Client / Project</label>
+          <input type="text" id="entry-category" name="category" list="category-suggestions" maxlength="60" placeholder="e.g. Acme Website, Mobile App, Backend API">
+          <datalist id="category-suggestions">
+            <option value="Frontend"></option>
+            <option value="Backend / API"></option>
+            <option value="UI / UX Design"></option>
+            <option value="Mobile App"></option>
+            <option value="QA / Testing"></option>
+            <option value="DevOps"></option>
+            <option value="Client Meeting"></option>
+            <option value="SEO / Marketing"></option>
+          </datalist>
+        </div>
+
+        <div class="form-row two-col">
+          <fieldset class="choice-group">
+            <legend>Status</legend>
+            <div class="pill-options">
+              <label class="pill-option">
+                <input type="radio" name="status" value="done" checked>
+                <span>Done</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="status" value="in_progress">
+                <span>In Progress</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="status" value="blocked">
+                <span>Blocked</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Priority</legend>
+            <div class="pill-options">
+              <label class="pill-option">
+                <input type="radio" name="priority" value="low">
+                <span>Low</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="priority" value="normal" checked>
+                <span>Normal</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="priority" value="high">
+                <span>High</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="field">
+          <label for="entry-notes">Work Summary (PR links, modules, deliverables)</label>
+          <textarea id="entry-notes" name="notes" rows="3" maxlength="2000" placeholder="Summarize key outcomes, links, or tickets completed…"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="entry-blockers">Blockers / Dependencies</label>
+          <textarea id="entry-blockers" name="blockers" rows="2" maxlength="1000" placeholder="Waiting on API, design, client approval, or QA?"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="entry-next">Tomorrow's Plan</label>
+          <textarea id="entry-next" name="nextPlan" rows="2" maxlength="1000" placeholder="What will you pick up next?"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="entry-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="entry-save-btn">Save Update</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Admin Review Dialog -->
+  <dialog id="review-dialog" class="modal" aria-labelledby="review-dialog-title">
+    <form id="review-form" novalidate>
+      <div class="modal-header">
+        <div>
+          <h1 id="review-dialog-title" class="modal-title">Review Team Update</h1>
+          <p class="modal-subtitle">Member sees your review status and feedback live.</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog="review-dialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="review-entry-id">
+        <div class="review-summary-box" id="review-summary-box"></div>
+
+        <fieldset class="choice-group">
+          <legend>Review Status</legend>
+          <div class="pill-options">
+            <label class="pill-option">
+              <input type="radio" name="reviewStatus" value="pending">
+              <span>Pending</span>
+            </label>
+            <label class="pill-option">
+              <input type="radio" name="reviewStatus" value="reviewed" checked>
+              <span>Reviewed</span>
+            </label>
+            <label class="pill-option">
+              <input type="radio" name="reviewStatus" value="needs_attention">
+              <span>Needs Attention</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="review-comment">Admin Feedback</label>
+          <textarea id="review-comment" name="adminComment" rows="3" maxlength="1000" placeholder="Write acknowledgement, review note, or follow-up direction…"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="review-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="review-save-btn">Save Review</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Quick Report Dialog -->
+  <dialog id="report-dialog" class="modal modal-wide" closedby="any" aria-labelledby="report-dialog-title">
+    <div class="modal-header">
+      <div>
+        <h1 id="report-dialog-title" class="modal-title">Export Report</h1>
+        <p class="modal-subtitle">Copy cleanly formatted updates for WhatsApp, Slack, Email, or CSV.</p>
+      </div>
+      <button type="button" class="icon-btn icon-btn-sm" data-close-dialog="report-dialog" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-row two-col">
+        <div class="field">
+          <label for="report-scope">Scope</label>
+          <select id="report-scope">
+            <option value="day">Single Date</option>
+            <option value="week">Last 7 Days</option>
+            <option value="month">This Month</option>
+          </select>
+        </div>
+        <div class="field" id="report-date-wrap">
+          <label for="report-date">Report Date</label>
+          <input type="date" id="report-date">
+        </div>
+      </div>
+
+      <div class="field" id="report-member-wrap" hidden>
+        <label for="report-member">Target</label>
+        <select id="report-member">
+          <option value="all">Whole Team (Member-wise)</option>
+        </select>
+      </div>
+
+      <fieldset class="choice-group">
+        <legend>Format</legend>
+        <div class="pill-options">
+          <label class="pill-option">
+            <input type="radio" name="reportFormat" value="whatsapp" checked>
+            <span>WhatsApp / Plain</span>
+          </label>
+          <label class="pill-option">
+            <input type="radio" name="reportFormat" value="slack">
+            <span>Slack / Markdown</span>
+          </label>
+          <label class="pill-option">
+            <input type="radio" name="reportFormat" value="email">
+            <span>Email</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="report-preview">Generated Report</label>
+        <textarea id="report-preview" class="report-textarea" rows="12" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="export-csv-btn">Export CSV</button>
+      <button type="button" class="btn btn-secondary" id="download-report-btn">Download .txt</button>
+      <button type="button" class="btn btn-primary" id="copy-report-btn">Copy Report</button>
+    </div>
+  </dialog>
+
+  <!-- Admin: Create Member ID Dialog -->
+  <dialog id="create-member-dialog" class="modal" aria-labelledby="create-member-title">
+    <form id="create-member-form" novalidate>
+      <div class="modal-header">
+        <div>
+          <h1 id="create-member-title" class="modal-title">Create Member ID &amp; Password</h1>
+          <p class="modal-subtitle">Accounts created here are immediately active for login.</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog="create-member-dialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="create-member-fields" class="form-stack">
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="cm-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="cm-name" required maxlength="120" placeholder="e.g. Priya Verma">
+            </div>
+            <div class="field">
+              <label for="cm-dept">Team / Role Tag</label>
+              <input type="text" id="cm-dept" maxlength="80" placeholder="e.g. React Dev, UI/UX, QA">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cm-email">Email / Login ID <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="cm-email" required autocomplete="off" placeholder="priya@agency.com">
+          </div>
+
+          <div class="field">
+            <div class="label-action-row">
+              <label for="cm-password">Password <span class="req" aria-hidden="true">*</span></label>
+              <button type="button" class="btn btn-ghost btn-xs" id="cm-gen-pw-btn">Generate Strong</button>
+            </div>
+            <div class="password-wrap">
+              <input type="password" id="cm-password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+              <button type="button" class="pw-toggle" data-toggle-password="cm-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>Access Level</legend>
+            <div class="pill-options">
+              <label class="pill-option">
+                <input type="radio" name="cmRole" value="member" checked>
+                <span>Team Member</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="cmRole" value="admin">
+                <span>Admin</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p class="form-alert" id="cm-error" role="alert" hidden></p>
+        </div>
+
+        <div id="create-member-success" class="creds-box" hidden>
+          <p class="creds-title">Account created — share credentials once:</p>
+          <textarea id="cm-creds-text" class="report-textarea" rows="5" readonly spellcheck="false"></textarea>
+          <div class="card-head-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="cm-copy-creds-btn">Copy ID &amp; Password</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cm-create-another-btn">Create Another</button>
+          </div>
+          <p class="settings-desc">Passwords are never stored in plaintext. You can reset anytime from Team Members.</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="create-member-dialog">Close</button>
+        <button type="submit" class="btn btn-primary" id="cm-submit-btn">Create Account</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Admin: Reset Member Password Dialog -->
+  <dialog id="reset-pw-dialog" class="modal modal-compact-wide" aria-labelledby="reset-pw-title">
+    <form id="reset-pw-form" novalidate>
+      <div class="modal-header">
+        <h1 id="reset-pw-title" class="modal-title">Reset Password</h1>
+        <button type="button" class="icon-btn icon-btn-sm" data-close-dialog="reset-pw-dialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="rp-user-id">
+        <p class="settings-desc" id="rp-member-label"></p>
+        <div class="field">
+          <div class="label-action-row">
+            <label for="rp-password">New Password <span class="req" aria-hidden="true">*</span></label>
+            <button type="button" class="btn btn-ghost btn-xs" id="rp-gen-pw-btn">Generate Strong</button>
+          </div>
+          <div class="password-wrap">
+            <input type="password" id="rp-password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+            <button type="button" class="pw-toggle" data-toggle-password="rp-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <p class="form-alert" id="rp-error" role="alert" hidden></p>
+        <div id="rp-success" class="creds-box" hidden>
+          <p class="creds-title">Password updated!</p>
+          <textarea id="rp-creds-text" class="report-textarea" rows="3" readonly spellcheck="false"></textarea>
+          <button type="button" class="btn btn-primary btn-sm" id="rp-copy-creds-btn">Copy Credentials</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="reset-pw-dialog">Close</button>
+        <button type="submit" class="btn btn-primary" id="rp-submit-btn">Update Password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Account & Settings Dialog -->
+  <dialog id="account-dialog" class="modal" closedby="any" aria-labelledby="account-dialog-title">
+    <div class="modal-header">
+      <h1 id="account-dialog-title" class="modal-title">Account &amp; Settings</h1>
+      <button type="button" class="icon-btn icon-btn-sm" data-close-dialog="account-dialog" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body settings-stack">
+      <section class="settings-card">
+        <h2 class="settings-heading">Your Profile</h2>
+        <form id="profile-form" class="form-stack">
+          <div class="field">
+            <label for="profile-name">Full Name</label>
+            <input type="text" id="profile-name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="profile-dept">Team / Role Tag</label>
+            <input type="text" id="profile-dept" maxlength="80" placeholder="e.g. Frontend Lead">
+          </div>
+          <p class="settings-desc" id="profile-meta"></p>
+          <div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="settings-card">
+        <h2 class="settings-heading">Theme</h2>
+        <fieldset class="choice-group">
+          <legend class="visually-hidden">Theme preference</legend>
+          <div class="pill-options">
+            <label class="pill-option">
+              <input type="radio" name="themePreference" value="system">
+              <span id="theme-system-label">System</span>
+            </label>
+            <label class="pill-option">
+              <input type="radio" name="themePreference" value="light">
+              <span>Light</span>
+            </label>
+            <label class="pill-option">
+              <input type="radio" name="themePreference" value="dark">
+              <span>Dark</span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="settings-card">
+        <h2 class="settings-heading">Workspace Data</h2>
+        <p class="settings-desc" id="connection-meta"></p>
+        <div class="card-head-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="export-csv-settings-btn">Export CSV</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="refresh-data-btn">Refresh Data</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-supabase-btn">Change Project</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-footer account-footer">
+      <button type="button" class="btn btn-danger btn-sm" id="signout-btn">Sign Out</button>
+      <button type="button" class="btn btn-primary btn-sm" data-close-dialog="account-dialog">Done</button>
+    </div>
+  </dialog>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-dialog" class="modal modal-compact" aria-labelledby="confirm-dialog-title">
+    <h1 id="confirm-dialog-title" class="modal-title">Confirm Action</h1>
+    <p id="confirm-dialog-message" class="confirm-message">Are you sure?</p>
+    <form method="dialog" class="modal-footer confirm-footer">
+      <button value="cancel" class="btn btn-secondary btn-sm" autofocus>Cancel</button>
+      <button value="confirm" class="btn btn-danger btn-sm" id="confirm-dialog-ok">Confirm</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
